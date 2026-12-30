@@ -24,6 +24,11 @@ internal class PlaybackSettingsStateHolder(
     // 默认清晰度按网络类型分两档；旧 quality 键由迁移一次性写入，之后只读它做兼容。
     // 三份存储拆到 PlaybackQualitySettings，避免本文件超过 400 行的尺寸门槛。
     private val qualitySettings = PlaybackQualitySettings(prefs) { key, initial -> stateCell(key, initial) }
+    private val videoFeatures = VideoFeatureSettings(prefs) { key, initial -> stateCell(key, initial) }
+    override var portraitClearScreenEnabled: Boolean by videoFeatures.portraitClearScreen
+    override var showContentDeclaration: Boolean by videoFeatures.contentDeclaration
+    override var showJointStaff: Boolean by videoFeatures.jointStaff
+    override var pipPlayPauseAction: Boolean by videoFeatures.pipPlayPause
     private val lowPowerState = stateCell("lowPowerState", prefs.getBoolean("low_power", false))
     private val autoRotateState = stateCell("autoRotateState", prefs.getBoolean("auto_rotate", true))
     private val defaultVideoCommentsState = stateCell("defaultVideoCommentsState", prefs.getBoolean("default_video_comments", false))
@@ -110,8 +115,6 @@ internal class PlaybackSettingsStateHolder(
     private val sponsorSkipModeState = stateCell("sponsorSkipModeState", prefs.getInt("sponsor_skip_mode", 1))
     private val btLatencyMsState = stateCell("btLatencyMsState", prefs.getInt("bt_latency_ms", 100))
 
-    /** 「我的」页底部「我的评论与弹幕」入口是否显示（默认显示）。 */
-
     override var qualityPreference: Int by qualitySettings.legacy
     override var wifiQualityPreference: Int by qualitySettings.wifi
     override var cellularQualityPreference: Int by qualitySettings.cellular
@@ -129,8 +132,6 @@ internal class PlaybackSettingsStateHolder(
             autoRotateState.value = value
             prefs.edit().putBoolean("auto_rotate", value).apply()
         }
-
-    /** 视频页沉浸状态栏：视频画面延伸到状态栏下方，默认关闭。 */
 
     override var videoImmersiveStatusBar: Boolean
         get() = immersiveStatusState.value
@@ -167,16 +168,12 @@ internal class PlaybackSettingsStateHolder(
         get() = showDiscAfterVideo
         set(value) { showDiscAfterVideo = value }
 
-    /** 退出视频后是否继续播放（显示唱片或进入画中画）。 */
-
     override var showDiscAfterVideo: Boolean
         get() = showDiscAfterVideoState.value
         set(value) {
             showDiscAfterVideoState.value = value
             prefs.edit().putBoolean("show_disc_after_video", value).apply()
         }
-
-    /** 退出视频后使用哪种控件：0 = 画中画，1 = 唱片（默认）。 */
 
     override var exitVideoControl: Int
         get() = exitVideoControlState.value
@@ -185,16 +182,12 @@ internal class PlaybackSettingsStateHolder(
             prefs.edit().putInt("exit_video_control", value).apply()
         }
 
-    /** 唱片呼吸灯。 */
-
     override var discBreathEnabled: Boolean
         get() = discBreathEnabledState.value
         set(value) {
             discBreathEnabledState.value = value
             prefs.edit().putBoolean("disc_breath_enabled", value).apply()
         }
-
-    /** 呼吸灯颜色是否跟随封面取色（关闭时默认白色）。 */
 
     override var discBreathCoverColor: Boolean
         get() = discBreathCoverColorState.value

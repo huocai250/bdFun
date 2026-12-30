@@ -20,6 +20,8 @@ class PortraitMode(
     var manualPause by mutableStateOf(false)
     /** 清屏：隐藏标题/UP信息/右侧按钮/弹幕栏，滑到下一个保持。 */
     var clearScreen by mutableStateOf(false)
+    /** 设置里的「竖屏清屏」总开关；关闭时隐藏入口并退出清屏。 */
+    var clearScreenEnabled by mutableStateOf(true)
     var detailTab by mutableStateOf<Int?>(null)
     var active by mutableStateOf(false)
     var bufferReady by mutableStateOf(false)

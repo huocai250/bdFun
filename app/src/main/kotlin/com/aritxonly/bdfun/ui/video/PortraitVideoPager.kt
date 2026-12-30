@@ -43,6 +43,8 @@ internal fun PortraitVideoPager(
         }
     }
     mode.showEntry = settings.showPortraitEntry && !settings.portraitModeDisabled
+    mode.clearScreenEnabled = settings.portraitClearScreenEnabled
+    if (!mode.clearScreenEnabled) mode.clearScreen = false
     val dependencies = LocalVideoPageState.current.dependencies
     val feed = directFeed ?: remember { PortraitFeedStateHolder(dependencies.portrait.preloader.feed) }
     val items by feed.items.collectAsState()

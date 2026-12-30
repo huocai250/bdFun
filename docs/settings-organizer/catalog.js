@@ -591,6 +591,13 @@ window.SETTINGS_CATALOG = [
             "visible_when": "background_play"
           },
           {
+            "pref_name": "pip_play_pause_action",
+            "type": "switch",
+            "title": "画中画播放/暂停按钮",
+            "subtitle": "在画中画小窗显示播放/暂停按钮",
+            "default": true
+          },
+          {
             "pref_name": "show_disc_after_video",
             "type": "switch",
             "title": "退出视频页后继续播放",
@@ -640,17 +647,17 @@ window.SETTINGS_CATALOG = [
         "title": "视频详情页",
         "settings": [
           {
+            "pref_name": "auto_play",
+            "type": "switch",
+            "title": "进入视频自动播放",
+            "default": true
+          },
+          {
             "pref_name": "default_video_comments",
             "type": "switch",
             "title": "进入后默认显示评论区",
             "subtitle": "在视频详情页默认切换到评论区",
             "default": false
-          },
-          {
-            "pref_name": "auto_play",
-            "type": "switch",
-            "title": "进入视频自动播放",
-            "default": true
           },
           {
             "pref_name": "show_portrait_entry",
@@ -669,12 +676,33 @@ window.SETTINGS_CATALOG = [
             "type": "switch",
             "title": "显示评论 IP 属地",
             "default": true
+          },
+          {
+            "pref_name": "show_content_declaration",
+            "type": "switch",
+            "title": "显示内容声明",
+            "subtitle": "在视频简介区显示内容声明/风险提示",
+            "default": true
+          },
+          {
+            "pref_name": "show_joint_staff",
+            "type": "switch",
+            "title": "显示联合投稿成员",
+            "subtitle": "在视频简介区显示联合投稿成员",
+            "default": true
           }
         ]
       },
       {
         "title": "评论区",
         "settings": [
+          {
+            "pref_name": "comment_relative_time",
+            "type": "switch",
+            "title": "评论相对时间",
+            "subtitle": "评论时间显示为「x分钟前」，关闭后显示日期",
+            "default": true
+          },
           {
             "pref_name": "comment_ai_block",
             "type": "switch",
@@ -805,6 +833,13 @@ window.SETTINGS_CATALOG = [
             "title": "竖屏模式屏蔽",
             "subtitle": "开启后屏蔽所有竖屏模式相关功能",
             "default": false
+          },
+          {
+            "pref_name": "portrait_clear_screen",
+            "type": "switch",
+            "title": "竖屏清屏",
+            "subtitle": "在竖屏更多面板显示「清屏」开关",
+            "default": true
           }
         ]
       },
@@ -1147,12 +1182,30 @@ window.SETTINGS_CATALOG = [
             "title": "桌面图标",
             "default": "pink",
             "options": [
-              { "title": "AC 粉", "value": "pink" },
-              { "title": "Hyper 蓝", "value": "blue" },
-              { "title": "XM 橙", "value": "orange" },
-              { "title": "OP 绿", "value": "green" },
-              { "title": "系统动态配色", "value": "dynamic" },
-              { "title": "原版", "value": "legacy" }
+              {
+                "title": "AC 粉",
+                "value": "pink"
+              },
+              {
+                "title": "Hyper 蓝",
+                "value": "blue"
+              },
+              {
+                "title": "XM 橙",
+                "value": "orange"
+              },
+              {
+                "title": "OP 绿",
+                "value": "green"
+              },
+              {
+                "title": "系统动态配色",
+                "value": "dynamic"
+              },
+              {
+                "title": "原版",
+                "value": "legacy"
+              }
             ]
           },
           {

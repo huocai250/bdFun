@@ -92,7 +92,7 @@ fun VideoMetadataSection(
     ) {
         Column(Modifier.padding(horizontal = 16.dp)) {
             VideoMetadataAuthor(content, interaction, actions, appearance, slots)
-            content.detail?.staff?.takeIf { it.size > 1 }?.let { staff ->
+            content.detail?.staff?.takeIf { it.size > 1 && slots.showJointStaff }?.let { staff ->
                 Spacer(Modifier.height(8.dp))
                 androidx.compose.material3.Text(
                     text = "联合投稿",
@@ -129,7 +129,9 @@ fun VideoMetadataSection(
         val descProgress = description.progress
         Spacer(Modifier.height(2.dp))
         VideoMetadataIdentifier(content, description, descProgress, slots)
-        VideoContentDeclaration(content.detail, horizontalPadding = 17.dp)
+        if (slots.showContentDeclaration) {
+            VideoContentDeclaration(content.detail, horizontalPadding = 17.dp)
+        }
         VideoMetadataDescription(descText, description, slots, content.tags, content.detail?.descriptionMentions.orEmpty())
         Spacer(Modifier.height(8.dp))
         Column(Modifier.descriptionWave(1).padding(horizontal = 16.dp)) {

@@ -64,10 +64,11 @@ open class VideoActivity : OneTakeActivity() {
             if (playing) "暂停播放" else "继续播放",
             pending,
         )
-        return android.app.PictureInPictureParams.Builder()
+        val builder = android.app.PictureInPictureParams.Builder()
             .setAspectRatio(android.util.Rational(16, 9))
-            .setActions(listOf(action))
-            .build()
+        // 设置里的「画中画播放/暂停按钮」关闭时不挂 RemoteAction。
+        if (AppGraph.settings.pipPlayPauseAction) builder.setActions(listOf(action))
+        return builder.build()
     }
 
     internal fun updatePipParams() {

@@ -66,6 +66,14 @@ interface PlaybackSettings {
     var autoRotate: Boolean
     var defaultVideoComments: Boolean
     var showPortraitEntry: Boolean
+    /** 竖屏清屏入口（更多面板「清屏」）；默认显示，关闭后隐藏入口并退出清屏。 */
+    var portraitClearScreenEnabled: Boolean
+    /** 视频简介区内容声明（argue_info）；默认显示。 */
+    var showContentDeclaration: Boolean
+    /** 视频简介区联合投稿成员；默认显示。 */
+    var showJointStaff: Boolean
+    /** 画中画小窗的播放/暂停按钮；默认显示。 */
+    var pipPlayPauseAction: Boolean
     var videoImmersiveStatusBar: Boolean
     var backgroundPlay: Boolean
     var allowConcurrentPlayback: Boolean
@@ -144,6 +152,8 @@ interface DanmakuSettings {
 
 interface MessageSettings {
     var showIpLocation: Boolean
+    /** 评论相对时间（x分钟前）；默认开启，关闭后显示日期。 */
+    var commentRelativeTime: Boolean
     var sentHistoryEntry: Boolean
     /** 评论区 AI 人格账号（「大肥鱼」类）屏蔽总开关；默认关闭，不改变现有阅读体验。 */
     var commentAiBlockEnabled: Boolean

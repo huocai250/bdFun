@@ -9,6 +9,8 @@ internal class MessageSettingsStateHolder(
     codec: SearchHistoryCodec,
 ) : SettingsGroupStateHolder(prefs, values, floats, codec), MessageSettings {
     private val showIpLocationState = stateCell("showIpLocationState", prefs.getBoolean("show_ip_location", true))
+    private val commentRelativeTimeState =
+        stateCell("commentRelativeTimeState", prefs.getBoolean("comment_relative_time", true))
 
     private val sentHistoryEntryState =
         stateCell("sentHistoryEntryState", prefs.getBoolean("sent_history_entry", true))
@@ -30,6 +32,13 @@ internal class MessageSettingsStateHolder(
         set(value) {
             showIpLocationState.value = value
             prefs.edit().putBoolean("show_ip_location", value).apply()
+        }
+
+    override var commentRelativeTime: Boolean
+        get() = commentRelativeTimeState.value
+        set(value) {
+            commentRelativeTimeState.value = value
+            prefs.edit().putBoolean("comment_relative_time", value).apply()
         }
 
     override var sentHistoryEntry: Boolean
