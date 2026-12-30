@@ -8,7 +8,7 @@ internal data class VideoDetailDto(
     val description: VideoDescriptionDto, val owner: VideoOwnerDto, val stats: VideoStatsDto,
     val timing: VideoTimingDto, val category: String, val collection: VideoCollectionDto,
     val interaction: VideoInteractionDto, val rights: VideoRightsDto = VideoRightsDto(),
-    val argueMsg: String = "",
+    val argueMsg: String = "", val argueLink: String = "",
     val staff: List<VideoStaffDto> = emptyList(),
 )
 internal data class VideoStaffDto(val mid: Long, val name: String, val face: String, val title: String)
