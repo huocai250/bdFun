@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.aritxonly.bdfun.core.model.video.VideoDetail
 import com.aritxonly.bdfun.core.model.video.VideoItem
 import com.aritxonly.bdfun.design.reuseMediaCardLayer
@@ -96,6 +97,14 @@ fun VideoMetadataSection(
         val descProgress = description.progress
         Spacer(Modifier.height(2.dp))
         VideoMetadataIdentifier(content, description, descProgress, slots)
+        content.detail?.argueMsg?.takeIf { it.isNotBlank() }?.let { msg ->
+            androidx.compose.material3.Text(
+                text = "⚠ $msg",
+                color = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onBackgroundVariant,
+                fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 17.dp, vertical = 2.dp),
+            )
+        }
         VideoMetadataDescription(descText, description, slots, content.tags, content.detail?.descriptionMentions.orEmpty())
         Spacer(Modifier.height(8.dp))
         Column(Modifier.descriptionWave(1).padding(horizontal = 16.dp)) {
