@@ -15,6 +15,8 @@ data class VideoDetail(
     val videoDimension: VideoDimension = VideoDimension(),
     /** 内容声明/风险提示（argue_info.argue_msg），如「含AI生成内容」。 */
     val argueMsg: String = "",
+    /** 联合投稿成员（staff）；单人投稿为空或仅 UP 主。 */
+    val staff: List<VideoStaff> = emptyList(),
 ) {
     val ownerName get() = owner.ownerName
     val ownerFace get() = owner.ownerFace
@@ -49,6 +51,8 @@ data class VideoDetail(
     val videoWidth get() = videoDimension.width
     val videoHeight get() = videoDimension.height
 }
+
+data class VideoStaff(val mid: Long, val name: String, val face: String, val title: String)
 
 data class VideoDescriptionMention(val start: Int, val end: Int, val mid: Long)
 
