@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.aritxonly.bdfun.core.model.video.VideoDetail
 import com.aritxonly.bdfun.core.model.video.VideoItem
 import com.aritxonly.bdfun.design.reuseMediaCardLayer
@@ -87,6 +89,34 @@ fun VideoMetadataSection(
     ) {
         Column(Modifier.padding(horizontal = 16.dp)) {
             VideoMetadataAuthor(content, interaction, actions, appearance, slots)
+            content.detail?.staff?.takeIf { it.size > 1 }?.let { staff ->
+                Spacer(Modifier.height(8.dp))
+                androidx.compose.material3.Text(
+                    text = "联合投稿",
+                    color = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onBackgroundVariant,
+                    fontSize = 12.sp,
+                )
+                staff.forEach { member ->
+                    androidx.compose.foundation.layout.Row(
+                        modifier = Modifier.fillMaxWidth()
+                            .androidx.compose.foundation.clickable { slots.onOpenSpaceMid(member.mid) }
+                            .padding(vertical = 4.dp),
+                        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    ) {
+                        slots.avatar(
+                            member.face,
+                            Modifier.size(28.dp)
+                                .androidx.compose.ui.draw.clip(androidx.compose.foundation.shape.CircleShape),
+                        )
+                        Spacer(Modifier.height(0.dp))
+                        androidx.compose.material3.Text(
+                            text = "  ${member.name}" + if (member.title.isNotBlank()) " · ${member.title}" else "",
+                            color = top.yukonga.miuix.kmp.theme.MiuixTheme.colorScheme.onBackground,
+                            fontSize = 13.sp,
+                        )
+                    }
+                }
+            }
             Spacer(Modifier.height(10.dp))
             VideoMetadataTitle(content)
             Spacer(Modifier.height(4.dp))
