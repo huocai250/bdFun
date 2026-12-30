@@ -93,6 +93,8 @@ class SpaceInfoMapperTest {
         assertEquals("北京", map(p).profile.ipLocation)
         val webOnly = SpacePayloadsDto(data("info").put("ip_location", "IP：上海"), null, null, null, null)
         assertEquals("上海", map(webOnly).profile.ipLocation)
+        assertEquals("广东", normalizeIpLocation("IP属地：广东"))
+        assertEquals("广东", readSpaceIpLocation(JSONObject("{\"card\":{\"ip_location\":\"IP属地：广东\"}}")))
     }
     @Test fun syntheticVlistProbePreservesOrderNullFilteringAndRawCountFallback() {
         val items = JSONArray().put(JSONObject().put("id", "first")).put(JSONObject().put("id", "skip"))

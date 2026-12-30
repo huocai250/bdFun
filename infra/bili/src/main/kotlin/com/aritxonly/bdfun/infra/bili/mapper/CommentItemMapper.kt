@@ -61,7 +61,7 @@ internal fun parseComment(
             isVip = member?.optJSONObject("vip")?.optInt("vipStatus", 0) == 1,
             pictures = pictures,
             mentions = mentions,
-            contractDesc = if (member?.optBoolean("is_contractor", false) == true)
+            contractDesc = if (member?.flag("is_contractor") == true)
                 member.s("contract_desc").ifBlank { "原始粉丝" } else "",
             previewReplies = if (depth < 1) {
             reply.optJSONArray("replies")?.objects()

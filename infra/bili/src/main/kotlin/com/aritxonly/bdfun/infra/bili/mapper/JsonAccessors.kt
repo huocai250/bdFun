@@ -18,3 +18,11 @@ fun JSONArray?.objects(): List<JSONObject> {
     }
     return result
 }
+
+/** 接口布尔字段偶尔以 1/"true" 形式返回，optBoolean 读不到，统一容错。 */
+fun JSONObject.flag(key: String): Boolean = when (val v = opt(key)) {
+    is Boolean -> v
+    is Number -> v.toInt() == 1
+    is String -> v == "true" || v == "1"
+    else -> false
+}

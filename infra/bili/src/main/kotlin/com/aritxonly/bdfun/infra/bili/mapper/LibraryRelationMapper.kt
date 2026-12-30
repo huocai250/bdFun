@@ -65,6 +65,6 @@ internal fun mapGroupMembers(rows: org.json.JSONArray, total: Int, page: Int): R
  */
 internal fun contractLabel(item: JSONObject): String {
     val info = item.optJSONObject("contract_info") ?: return ""
-    if (!info.optBoolean("is_contractor", false)) return ""
+    if (!info.flag("is_contractor")) return ""
     return if (info.optInt("user_attr", 0) == 1) "老粉" else "原始粉丝"
 }

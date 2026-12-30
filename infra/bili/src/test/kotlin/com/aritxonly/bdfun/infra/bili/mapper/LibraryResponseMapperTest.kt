@@ -137,6 +137,7 @@ class LibraryResponseMapperTest {
         assertEquals("原始粉丝", contractLabel(row("{\"is_contractor\":true}")))
         assertEquals("老粉", contractLabel(row("{\"is_contractor\":true,\"user_attr\":1}")))
         assertEquals("", contractLabel(row("{\"is_contract\":true,\"user_attr\":1}")))
+        assertEquals("原始粉丝", contractLabel(row("{\"is_contractor\":1}")))
         assertEquals("", contractLabel(JSONObject()))
     }
 }
