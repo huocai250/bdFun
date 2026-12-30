@@ -13,8 +13,10 @@ data class VideoDetail(
     val descriptionMentions: List<VideoDescriptionMention> = emptyList(),
     /** 详情接口下发的画面宽高（已按 rotate 归一化）；用于播放源返回前判断竖屏。 */
     val videoDimension: VideoDimension = VideoDimension(),
-    /** 内容声明/风险提示（argue_info.argue_msg），如「含AI生成内容」。 */
+    /** 内容声明/风险提示（argue_info.argue_msg），如「含AI生成内容」；无声明时为空。 */
     val argueMsg: String = "",
+    /** 内容声明的说明链接（argue_info.argue_link）；无链接时为空。 */
+    val argueLink: String = "",
 ) {
     val ownerName get() = owner.ownerName
     val ownerFace get() = owner.ownerFace
