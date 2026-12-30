@@ -84,6 +84,16 @@ class SpaceInfoMapperTest {
         for (total in listOf(0, -1)) { elec.put("total", total); assertEquals(count, readSpaceCharge(p.appSpace)) }
         elec.remove("list"); assertEquals(0L, readSpaceCharge(p.appSpace)); assertEquals(0L, readSpaceCharge(null))
     }
+    @Test fun ipLocationReadFromAppCardThenWebInfoAndNormalized() {
+        val p = payloads()
+        assertEquals("", map(p).profile.ipLocation)
+        p.appSpace!!.getJSONObject("card").put("ip_location", "IP属地：广东")
+        assertEquals("广东", map(p).profile.ipLocation)
+        p.appSpace!!.put("ip_location", "北京")
+        assertEquals("北京", map(p).profile.ipLocation)
+        val webOnly = SpacePayloadsDto(data("info").put("ip_location", "IP：上海"), null, null, null, null)
+        assertEquals("上海", map(webOnly).profile.ipLocation)
+    }
     @Test fun syntheticVlistProbePreservesOrderNullFilteringAndRawCountFallback() {
         val items = JSONArray().put(JSONObject().put("id", "first")).put(JSONObject().put("id", "skip"))
             .put(JSONObject().put("id", "first"))

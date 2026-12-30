@@ -68,6 +68,7 @@ private fun mapSpaceProfile(payloads: SpacePayloadsDto, likes: Long): UserProfil
             fansMedalLevel = medal?.optInt("level", 0) ?: 0,
             fansMedalColor = medal?.optInt("medal_color", 0) ?: 0,
             chargingCount = charge,
+            ipLocation = readSpaceProfileIpLocation(appSpace, info),
         ),
         experience = UserProfileExperience(
             levelExp = info.optLong("level_exp", 0L),
@@ -133,4 +134,18 @@ internal fun spaceCollectionBanner(images: JSONObject?): String {
         ?.let { it.s("default_image").ifBlank { it.s("defaultImage") } }
         .orEmpty()
     return defaultImage.ifBlank { first.s("cover") }
+}
+
+/**
+ * 主页 IP 属地只在带 access_key 的 App 空间响应里出现，位置随版本在顶层或 card 里；
+ * 网页 acc/info 偶尔也带 ip_location。都兼容读取，拿不到就为空、页面不占位。
+ */
+internal fun readSpaceProfileIpLocation(appSpace: JSONObject?, info: JSONObject): String {
+    val raw = appSpace?.s("ip_location").orEmpty()
+        .ifBlank { appSpace?.optJSONObject("card")?.s("ip_location").orEmpty() }
+        .ifBlank { info.s("ip_location") }
+        .ifBlank { info.optJSONObject("card")?.s("ip_location").orEmpty() }
+    return raw.trim()
+        .removePrefix("IP属地：").removePrefix("IP属地:")
+        .removePrefix("IP：").removePrefix("IP:").trim()
 }
