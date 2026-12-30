@@ -18,6 +18,9 @@ import androidx.compose.runtime.setValue
 
 /** 视频详情：独立 Activity；评论页留在本 Activity 内，避免播放器被销毁。 */
 open class VideoActivity : OneTakeActivity() {
+    companion object {
+        const val PIP_TOGGLE_ACTION = "com.aritxonly.bdfun.PIP_TOGGLE"
+    }
     override val managesOrientationOnConfigurationChange = true
     internal val browsing by viewModels<com.aritxonly.bdfun.ui.VideoBrowsingViewModel>()
     internal val videoBlur = com.aritxonly.bdfun.ui.VideoBlurSampler()
@@ -35,13 +38,48 @@ open class VideoActivity : OneTakeActivity() {
     private var enteringPip = false
 
     // 系统确认请求与配置回调之间也可能打开另一视频，提前登记以覆盖这段窗口。
+    private val pipToggleReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context?, intent: android.content.Intent?) {
+            AppGraph.discDependencies.playback.togglePlayPause()
+            // 状态发布有延迟，稍后按新状态刷新小窗图标。
+            window.decorView.postDelayed({ updatePipParams() }, 300)
+        }
+    }
+    private var pipReceiverRegistered = false
+
+    private fun pipParams(): android.app.PictureInPictureParams {
+        val playing = com.aritxonly.bdfun.ui.BackgroundPlayback.state.value.playback.let {
+            it.playWhenReady && !it.ended
+        }
+        val intent = android.content.Intent(PIP_TOGGLE_ACTION).setPackage(packageName)
+        val pending = android.app.PendingIntent.getBroadcast(
+            this, 384, intent,
+            android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE,
+        )
+        val action = android.app.RemoteAction(
+            android.graphics.drawable.Icon.createWithResource(
+                this, if (playing) R.drawable.fs_pause else R.drawable.fs_play,
+            ),
+            if (playing) "暂停" else "播放",
+            if (playing) "暂停播放" else "继续播放",
+            pending,
+        )
+        return android.app.PictureInPictureParams.Builder()
+            .setAspectRatio(android.util.Rational(16, 9))
+            .setActions(listOf(action))
+            .build()
+    }
+
+    internal fun updatePipParams() {
+        if (isInPictureInPictureMode) runCatching { setPictureInPictureParams(pipParams()) }
+    }
+
     internal fun requestVideoPip(): Boolean {
         if (isFinishing || isDestroyed || closingPip) return false
         if (enteringPip || isInPictureInPictureMode) return true
         enteringPip = true
         val accepted = runCatching {
-            enterPictureInPictureMode(android.app.PictureInPictureParams.Builder()
-                .setAspectRatio(android.util.Rational(16, 9)).build())
+            enterPictureInPictureMode(pipParams())
         }.getOrDefault(false)
         if (!accepted) enteringPip = false
         if (accepted && enteringPip && !closingPip) registerPip()
@@ -243,6 +281,7 @@ open class VideoActivity : OneTakeActivity() {
         val pages = AppGraph.pictureInPicturePages
         if (isInPictureInPictureMode) {
             registerPip()
+            updatePipParams()
             return
         }
         pages.exit(this)
@@ -283,6 +322,7 @@ open class VideoActivity : OneTakeActivity() {
         super.onStop()
     }
     override fun onDestroy() {
+        if (pipReceiverRegistered) runCatching { unregisterReceiver(pipToggleReceiver) }
         motionClock?.resume()
         if (isFinishing) discardTransitionParents()
         AppGraph.pictureInPicturePages.exit(this)
@@ -323,6 +363,14 @@ open class VideoActivity : OneTakeActivity() {
     @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        runCatching {
+            registerReceiver(
+                pipToggleReceiver,
+                android.content.IntentFilter(PIP_TOGGLE_ACTION),
+                android.content.Context.RECEIVER_NOT_EXPORTED,
+            )
+            pipReceiverRegistered = true
+        }
         VideoBrowsingHandoff.consume(intent)?.let {
             browsing.stateHolder.restore(it.snapshot)
             browsing.transitionParent = it.transitionParent
