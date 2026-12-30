@@ -64,6 +64,7 @@ internal fun WideSpaceProfile(
                             avatar = profile?.face.orEmpty())))
                 }
             }
+            SpaceContractCard(content, actions)
             Text(profile?.sign.orEmpty().ifBlank { "这个人很神秘，什么都没有写" }, color = colors.onBackgroundVariant,
                 modifier = Modifier.fillMaxWidth().clip(teakContainerShape(18.dp)).background(colors.surfaceContainer).padding(16.dp), fontSize = 13.sp)
             if (!profile?.officialTitle.isNullOrBlank()) Text(profile?.officialTitle.orEmpty(), color = colors.onBackgroundVariant, fontSize = 12.sp)

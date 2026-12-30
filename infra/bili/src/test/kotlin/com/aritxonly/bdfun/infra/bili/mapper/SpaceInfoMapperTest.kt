@@ -16,6 +16,21 @@ class SpaceInfoMapperTest {
         room.put("roomid", 0)
         assertEquals(0L, map(p).liveRoomId)
     }
+    @Test fun contractResourceAndLayerParseOfficialFields() {
+        val p = payloads()
+        p.appSpace!!.put("contract_resource", JSONObject(
+            "{\"contract_card\":{\"title\":\"你触发了神秘契约\",\"subtitle\":\"成为契约者\",\"icon\":\"https://i0.hdslb.com/x.png\"},\"follow_show_type\":0}"))
+        val resource = map(p).contract!!
+        assertEquals("你触发了神秘契约", resource.title); assertEquals("成为契约者", resource.subtitle)
+        assertNull(map(payloads()).contract)
+        val layer = mapContractLayer(JSONObject(
+            "{\"title\":\"原始粉丝\",\"contract_desc\":\"说明\",\"button_desc\":\"投10硬币签订契约\"," +
+            "\"is_contracted\":false,\"contract_reward\":[{\"title\":\"徽章\",\"desc\":\"展示\",\"remark\":\"\"}]," +
+            "\"rules\":[{\"title\":\"规则\",\"desc\":[\"第一条\"]}]}"))
+        assertEquals("投10硬币签订契约", layer.buttonDesc); assertFalse(layer.isContracted)
+        assertEquals("徽章", layer.rewards.single().title)
+        assertEquals(listOf("规则", "第一条"), layer.rules)
+    }
     private fun data(label: String): JSONObject = javaClass.classLoader!!
         .getResourceAsStream("json/space-$label-2283296.json")!!.bufferedReader().use {
             val root = JSONObject(it.readText()); assertEquals(0, root.getInt("code")); root.getJSONObject("data")

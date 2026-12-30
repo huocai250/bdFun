@@ -70,6 +70,7 @@ internal fun SpaceProfileDetails(
 
         Spacer(Modifier.height(8.dp))
         SpaceProfileCharge(content, actions)
+        SpaceContractCard(content, actions)
 
         Spacer(Modifier.height(4.dp))
         val ipLocation = profile?.ipLocation.orEmpty()
