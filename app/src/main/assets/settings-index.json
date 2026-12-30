@@ -662,6 +662,13 @@
             "type": "switch",
             "title": "显示评论 IP 属地",
             "default": true
+          },
+          {
+            "pref_name": "show_contract_badge",
+            "type": "switch",
+            "title": "显示原始粉丝徽章",
+            "subtitle": "在粉丝列表和评论区显示原始粉丝 / 老粉徽章",
+            "default": true
           }
         ]
       },
