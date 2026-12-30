@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aritxonly.bdfun.core.model.video.VideoDetail
@@ -100,14 +102,14 @@ fun VideoMetadataSection(
                 staff.forEach { member ->
                     androidx.compose.foundation.layout.Row(
                         modifier = Modifier.fillMaxWidth()
-                            .androidx.compose.foundation.clickable { slots.onOpenSpaceMid(member.mid) }
+                            .clickable { slots.onOpenSpaceMid(member.mid) }
                             .padding(vertical = 4.dp),
                         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
                     ) {
                         slots.avatar(
                             member.face,
                             Modifier.size(28.dp)
-                                .androidx.compose.ui.draw.clip(androidx.compose.foundation.shape.CircleShape),
+                                .clip(CircleShape),
                         )
                         Spacer(Modifier.height(0.dp))
                         androidx.compose.material3.Text(
